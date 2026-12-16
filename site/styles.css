@@ -1,0 +1,144 @@
+/* Basic.Space Los Angeles — one page, from Figma "Desktop" (184:2142) and "Mobile" (186:2251).
+   Both are mockups drawn at reduced size (a 1440 × 835 frame at 98.5%, a 390 × 844 frame at
+   82.1%). Values below are Figma's, unscaled to 1440 and 390 px, and multiplied by --u (one
+   design px) so the layout keeps its proportions at other widths. */
+@font-face {
+  font-family: "JJannon";
+  src: url("fonts/JJannon-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+  ascent-override: 93.8%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "FT Basic Space";
+  src: url("fonts/FTBasicSpace-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: block;
+}
+
+:root {
+  --blue: #004DEE;
+  --ink: #EBF9FA;
+  --yellow: #FFD500;
+  --stroke-ink: #000000;
+  --sky: #4C81A1; /* behind the palm, where its photo is transparent */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--blue);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+p, h1, figure { margin: 0; font-weight: inherit; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: "JJannon", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Two photos stacked into one square, centred on the page. */
+.photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  background: var(--sky);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  user-select: none;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "FT Basic Space", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  color: var(--yellow);
+  text-align: center;
+  /* Figma: black stroke, outside. CSS strokes are centred on the outline, so draw it at twice
+     the width under the fill: only the outer half shows. */
+  --stroke: 1px;
+  -webkit-text-stroke: calc(2 * var(--stroke)) var(--stroke-ink);
+  paint-order: stroke fill;
+}
+
+/* The title is a subtitle cue (cue.js): held until its timecode, then cut in. Opacity, so it
+   stays in the accessibility tree; no transition, because subtitles cut. */
+.cue-pending .title { opacity: 0; }
+@media print { .cue-pending .title { opacity: 1; } }
+
+/* ---------- desktop: 1440 × 835 frame ---------- */
+@media (min-width: 768px) {
+  .page {
+    --u: clamp(0.55px, calc(100vw / 1440), 1.4px);
+    min-height: max(100svh, calc(560 * var(--u)));
+    padding: calc(20 * var(--u));
+    font-size: calc(23.333 * var(--u));
+  }
+  .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .contact { line-height: 1; }
+  .photo { width: calc(304.4 * var(--u)); }
+  .title {
+    bottom: calc(52 * var(--u));
+    font-size: calc(34.3 * var(--u));
+    --stroke: calc(1.015 * var(--u));
+  }
+}
+
+/* ---------- mobile: 390 × 844 frame ---------- */
+@media (max-width: 767.98px) {
+  .page {
+    --u: calc(100vw / 390);
+    --ink: #FFFCF9;
+    color: var(--ink);
+    min-height: max(100svh, calc(640 * var(--u)));
+    font-size: calc(12.584 * var(--u));
+    line-height: 1.16;
+  }
+  /* Dates over location on the left, contact on the right. */
+  .info {
+    position: absolute;
+    left: calc(109.6 * var(--u));
+    top: calc(29.2 * var(--u));
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: calc(35.1 * var(--u));
+    row-gap: calc(22.2 * var(--u));
+  }
+  .when { grid-area: 1 / 1; }
+  .where { grid-area: 2 / 1; }
+  .contact { grid-area: 1 / 2; }
+  .photo { width: calc(190 * var(--u)); }
+  .title {
+    top: 80.8%;
+    font-size: calc(24.354 * var(--u));
+    --stroke: calc(0.423 * var(--u));
+  }
+}
