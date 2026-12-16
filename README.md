@@ -28,7 +28,7 @@ Photos: `site/img/palm.jpg` and `site/img/brick.jpg`, 960 × 480 each, cut from 
 
 | Text | Apple devices | Others |
 |---|---|---|
-| Text 213-248-1532 | `sms:` link: Messages (iMessage) | `sms:` link: the default messaging app |
+| Text 213-248-1532 | Messages (iMessage) with "Hey! RSVP for Basic.Space LA 2027" typed in (`sms:…&body=`) | the default messaging app with the same message (`sms:…?body=`) |
 | amanda@basic.space | `mailto:`, subject "RSVP: Basic.Space Los Angeles" | same |
 | February 25–28, 2027 / 11am–7pm | `basic-space-los-angeles.ics`, opens in Calendar | Google Calendar event, in a new tab |
 | Melrose Hill / Exact address TBA | Apple Maps search for Melrose Hill, Los Angeles | Google Maps, in a new tab |
