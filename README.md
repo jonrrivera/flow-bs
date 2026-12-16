@@ -51,7 +51,7 @@ The yellow title with its black outline is set like a film subtitle, and `site/c
 - `tools/build-assets.sh`: rebuilds both woff2 subsets from `~/Library/Fonts`.
 - `archive/poster-viewer/`: the previous site (the eight-poster viewer with motion) and its README. Not deployed.
 
-Deploy: `cd site && npx vercel@latest deploy --prod --yes --scope websessions` (project `flow-bs`).
+Deploy: push to `main` on GitHub (`jonrrivera/flow-bs`, private). The Vercel project `flow-bs` (team `websessions`, root directory `site`) is connected to it: pushes to `main` go to production at https://flow-bs.vercel.app, and other branches get preview URLs. For a manual deploy, run `npx vercel@latest deploy --prod --yes --scope websessions` from the repo root (not from `site/`).
 
 ## Licences
 - **JJannon** is © Optimo (Optimo EULA). **FT Basic Space** is the client's typeface. The site ships woff2 subsets of both.
